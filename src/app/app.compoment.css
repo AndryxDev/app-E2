@@ -1,0 +1,153 @@
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+.header h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2rem;
+}
+
+.header p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.upload-card {
+  margin-top: 2rem;
+  position: relative;
+}
+
+.upload-card input[type='file'] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  border: 2px dashed #94a3b8;
+  border-radius: 12px;
+  background: #f8fafc;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.upload-card:hover .upload-label {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.upload-icon {
+  font-size: 2rem;
+}
+
+.upload-text {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.upload-hint {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.status {
+  margin-top: 1rem;
+  color: #2563eb;
+}
+
+.error {
+  margin-top: 1rem;
+  padding: 0.875rem 1rem;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.result-card,
+.table-card,
+.example-card {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(15 23 42 / 8%);
+}
+
+.result-card h2,
+.table-card h2,
+.example-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.output {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.output-label {
+  margin-right: 0.5rem;
+  color: #64748b;
+}
+
+.winner-text {
+  margin: 0;
+  color: #334155;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+  background: #f8fafc;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+tr.max-lead {
+  background: #ecfdf5;
+  font-weight: 600;
+}
+
+.example-card pre {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow-x: auto;
+}
+
+.example-card p {
+  margin: 0;
+  color: #475569;
+}
+
+code {
+  padding: 0.125rem 0.375rem;
+  border-radius: 4px;
+  background: #f1f5f9;
+  font-family: Consolas, 'Courier New', monospace;
+}

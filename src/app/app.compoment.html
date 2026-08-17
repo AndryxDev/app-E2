@@ -1,0 +1,94 @@
+<main class="container">
+  <header class="header">
+    <h1>Ganador del juego</h1>
+    <p>
+      Carga un archivo <code>.txt</code> con el número de rondas y los puntajes de cada jugador.
+      El ganador es quien obtuvo la mayor ventaja acumulada en alguna ronda.
+    </p>
+  </header>
+
+  <section class="upload-card">
+    <label class="upload-label" for="file-input">
+      <span class="upload-icon">📄</span>
+      <span class="upload-text">
+        @if (fileName()) {
+          {{ fileName() }}
+        } @else {
+          Seleccionar archivo .txt
+        }
+      </span>
+      <span class="upload-hint">Haz clic o arrastra el archivo aquí</span>
+    </label>
+    <input
+      id="file-input"
+      type="file"
+      accept=".txt,text/plain"
+      (change)="onFileSelected($event)"
+    />
+  </section>
+
+  @if (loading()) {
+    <p class="status">Procesando archivo...</p>
+  }
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  @if (result(); as game) {
+    <section class="result-card">
+      <h2>Resultado</h2>
+      <p class="output">
+        <span class="output-label">Salida:</span>
+        <strong>{{ game.winner }} {{ game.maxLead }}</strong>
+      </p>
+      <p class="winner-text">
+        Gana el jugador <strong>{{ game.winner }}</strong> con una ventaja máxima de
+        <strong>{{ game.maxLead }}</strong> puntos.
+      </p>
+    </section>
+
+    <section class="table-card">
+      <h2>Detalle por ronda</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Ronda</th>
+              <th>P1</th>
+              <th>P2</th>
+              <th>Total P1</th>
+              <th>Total P2</th>
+              <th>Líder</th>
+              <th>Ventaja</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (round of game.rounds; track round.round) {
+              <tr [class.max-lead]="round.lead === game.maxLead">
+                <td>{{ round.round }}</td>
+                <td>{{ round.score1 }}</td>
+                <td>{{ round.score2 }}</td>
+                <td>{{ round.total1 }}</td>
+                <td>{{ round.total2 }}</td>
+                <td>Jugador {{ round.leader }}</td>
+                <td>{{ round.lead }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+
+  <section class="example-card">
+    <h2>Formato de entrada</h2>
+    <pre>5
+140 82
+89 134
+90 110
+112 106
+88 90</pre>
+    <p>Salida esperada: <code>1 58</code></p>
+  </section>
+</main>
